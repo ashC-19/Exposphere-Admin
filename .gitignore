@@ -1,0 +1,48 @@
+
+# =====================================
+# Environment variables and secrets
+# =====================================
+.env
+.env.*
+!.env.example
+
+# =====================================
+# Node.js / Next.js
+# =====================================
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =====================================
+# Java / Maven / Spring Boot
+# =====================================
+target/
+*.class
+*.log
+
+# Keep Maven Wrapper files tracked
+# .mvn/wrapper/
+
+# =====================================
+# IDE and editor files
+# =====================================
+.idea/
+*.iml
+.vscode/
+
+# =====================================
+# Operating system files
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# Temporary files
+# =====================================
+*.tmp
+*.bak
