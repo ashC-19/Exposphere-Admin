@@ -38,3 +38,10 @@ Opens on http://localhost:3001. The port is set in the `dev` and `start` scripts
 | `npm run test:watch` | Unit tests in watch mode |
 
 Tests sit next to the code they test, named `*.test.tsx`.
+
+## Styling and design tokens
+
+- Brand tokens live in [`src/styles/tokens.css`](src/styles/tokens.css), imported by `src/app/globals.css`.
+- **Do not edit it here.** The master copy is `exposphere-web/src/styles/tokens.css`; copy it over after changing it there.
+  `src/styles/tokens.test.ts` is copied the same way.
+- Fonts: Manrope (headings) and Inter (body) via `next/font/google`. Token usage and colour rules: see the web README.
