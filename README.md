@@ -1,53 +1,36 @@
-# ExpoSphere
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-### WHERE EVERY MOMENT MATTERS.
+## Getting Started
 
-## About ExpoSphere
+First, run the development server:
 
-ExpoSphere is an exhibitions and event management company focused on creating meaningful business events, exhibitions and brand experiences.
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-The company works with businesses, exhibitors, sponsors and corporate organisations to plan, manage and deliver events that bring people, brands and opportunities together.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## What We Do
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-ExpoSphere's business activities include:
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-- **Exhibitions:** Developing and managing exhibition properties and events.
-- **Event Management:** Planning and managing events for corporate clients and organisations.
-- **Exhibitor & Visitor Engagement:** Connecting exhibitors with visitors, potential customers and business opportunities.
-- **Corporate Experiences:** Creating event experiences aligned with business objectives and brand requirements.
-- **Partnerships & Sponsorships:** Enabling organisations and brands to explore event partnerships and sponsorship opportunities.
+## Learn More
 
-## Our Audience
+To learn more about Next.js, take a look at the following resources:
 
-The ExpoSphere website serves:
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-- Corporate organisations and business decision-makers.
-- Exhibitors looking for exhibition opportunities.
-- Sponsors and potential event partners.
-- Visitors interested in discovering and attending exhibitions.
-- Businesses seeking professional event management services.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Website Purpose
+## Deploy on Vercel
 
-The ExpoSphere website is the company's digital platform for presenting its identity, services, exhibitions and work.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-It enables visitors to:
-
-- Discover ExpoSphere and its business activities.
-- Explore services and event management capabilities.
-- Discover exhibitions and featured projects.
-- Register for events where registration is available.
-- Enquire about exhibiting or sponsorship opportunities.
-- Discuss corporate events and event requirements.
-- Contact ExpoSphere and explore partnerships.
-
-## Brand Positioning
-
-**Your Vision. Our Expertise. Experiences That Matter.**
-
-ExpoSphere aims to bring together professional event execution, exhibition opportunities and meaningful business connections through well-planned experiences.
-
----
-
-© ExpoSphere. All rights reserved.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
