@@ -35,6 +35,8 @@ describe("brand colours", () => {
     ["slate", "#697386"],
     ["slate-on-light", "#636C7E"],
     ["slate-on-dark", "#AEB5C2"],
+    ["error", "#B42318"],
+    ["error-on-dark", "#F4A49A"],
   ])("--color-%s is %s", (name, hex) => {
     expect(token(`color-${name}`).toUpperCase()).toBe(hex);
   });
@@ -58,6 +60,10 @@ describe("approved text pairs meet WCAG AA (4.5:1)", () => {
     ["slate-on-light", "ivory"],
     ["slate-on-dark", "midnight"],
     ["slate-on-dark", "deep-navy"],
+    ["error", "white"],
+    ["error", "ivory"],
+    ["error-on-dark", "midnight"],
+    ["error-on-dark", "deep-navy"],
   ])("%s on %s", (fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

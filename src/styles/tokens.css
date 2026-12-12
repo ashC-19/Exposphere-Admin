@@ -10,6 +10,7 @@
  *   - Champagne Gold is never text or a focus ring on white/ivory: use gold-dark there.
  *   - Secondary text: slate on white, slate-on-light on ivory, slate-on-dark on navy.
  *   - Mark dark sections with data-surface="dark" so focus rings switch to gold.
+ *   - Errors: error on white/ivory, error-on-dark on navy.
  */
 
 @theme {
@@ -23,6 +24,9 @@
   --color-slate: #697386;
   --color-slate-on-light: #636C7E;
   --color-slate-on-dark: #AEB5C2;
+  /* Form errors only (owner-approved 2026-12-13); always paired with text and an icon, never colour alone */
+  --color-error: #B42318;
+  --color-error-on-dark: #F4A49A;
 
   /* Type scale (text-hero, text-page, ...): fluid between 375px and 1280px wide screens */
   --text-hero: clamp(2.5rem, 1.8785rem + 2.6519vw, 4rem);
