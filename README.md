@@ -26,6 +26,21 @@ npm run dev
 
 Opens on http://localhost:3001. The port is set in the `dev` and `start` scripts in `package.json`.
 
+## Configuration
+
+Copy `.env.example` to `.env.local` (git-ignored) before the first run:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+| Variable | Example | Required | Purpose |
+|---|---|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` | Yes | Backend base URL (no trailing slash, no `/api/v1`). Built into the browser bundle: never put secrets in `NEXT_PUBLIC_` variables. |
+
+It is read only in [`src/lib/config.ts`](src/lib/config.ts); a missing or invalid value gives a clear error.
+The admin app makes no API calls yet (Phase 4).
+
 ## Scripts
 
 | Command | What it does |
