@@ -84,4 +84,21 @@ describe("Projects list (5.3)", () => {
     await screen.findByText("Summit A");
     expect(screen.queryByRole("button", { name: /^Move / })).not.toBeInTheDocument();
   });
+
+  // TC-5.7-03: titles entered by staff are shown as text, never as markup
+  it("shows a script-like title as plain text", async () => {
+    const attack = '<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>';
+    const api = fakeApi({ "GET /admin/projects?size=100": [ok([row(1, attack)])] });
+    const { container } = render(
+      <SessionContext.Provider value={staff}>
+        <AnnouncerProvider>
+          <ProjectsView api={api} />
+        </AnnouncerProvider>
+      </SessionContext.Provider>,
+    );
+    expect(await screen.findByText(attack)).toBeInTheDocument();
+    expect(container.querySelector("script")).toBeNull();
+    expect(container.querySelector('img[src="x"]')).toBeNull();
+    expect((window as unknown as { __xss?: number }).__xss).toBeUndefined();
+  });
 });

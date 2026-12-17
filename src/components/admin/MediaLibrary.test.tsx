@@ -78,4 +78,14 @@ describe("Media library (5.3)", () => {
     expect(await screen.findByText("Image deleted.")).toBeInTheDocument();
     expect(screen.queryByText("photo-2.jpg")).not.toBeInTheDocument();
   });
+
+  // TC-5.7-03: names, alt text and captions are shown as text, never as markup
+  it("shows script-like file names and alt text as plain text", async () => {
+    const attack = '<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>';
+    show({ "GET /admin/media?page=0&size=24": [ok([asset(1, { originalName: attack, altText: attack, caption: attack })], { headers: { "X-Total-Pages": "1" } })] });
+    expect(await screen.findAllByText(attack, { exact: false })).not.toHaveLength(0);
+    expect(document.querySelector("main script, ul script")).toBeNull();
+    expect(document.querySelector('img[src="x"]')).toBeNull();
+    expect((window as unknown as { __xss?: number }).__xss).toBeUndefined();
+  });
 });

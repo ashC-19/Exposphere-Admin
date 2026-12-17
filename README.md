@@ -63,6 +63,16 @@ It is read only in [`src/lib/config.ts`](src/lib/config.ts); a missing or invali
 - **Gallery:** add images from the library, category, linked project, featured, permission record, workflow steps,
   order and removal (ADMIN). A live image is unpublished before it changes.
 - **Media:** upload (several files, progress per file), alt text, caption, credit, stock flag, delete.
+- **Publishing a project, step by step (staff guide, draft):**
+  1. *Media:* upload the photos and give each one alt text (what the picture shows) and the photographer's credit.
+     Mark stock photos as stock: they cannot be published as ExpoSphere work.
+  2. *Projects → New project:* title, address (slug), category, short description, the case-study sections you have,
+     cover and photos, related services, and the client's permission (who agreed, when, how).
+  3. *Preview on the website* (a link valid for 30 minutes), then *Submit for review*.
+  4. An ADMIN checks "Before publishing", then *Approve* and *Publish*. The website shows it within 5 minutes (Our
+     Work, its service pages and, if featured, the homepage). Our Work appears once 3 projects are published, the
+     Gallery once 12 images are.
+  5. Later edits stay private until published again; *Unpublish* takes it off the website.
 - The E2E spec `e2e/content.spec.ts` uploads one test image and takes one test project through the workflow on the
   development backend, then deletes both (also after a failed run).
 
