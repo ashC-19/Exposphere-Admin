@@ -1,8 +1,6 @@
+import { redirect } from "next/navigation";
+
+/** The admin home is the enquiry list. */
 export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center">
-      <h1 className="text-3xl font-semibold">ExpoSphere</h1>
-      <p>Admin application</p>
-    </main>
-  );
+  redirect("/enquiries");
 }

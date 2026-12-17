@@ -1,24 +1,15 @@
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
-import Home from "./page";
+import { describe, expect, it, vi } from "vitest";
 
-afterEach(cleanup);
+const redirect = vi.fn(() => {
+  throw new Error("NEXT_REDIRECT");
+});
+vi.mock("next/navigation", () => ({ redirect }));
 
-describe("Foundation page", () => {
-  it("shows the ExpoSphere heading and the application name", () => {
-    render(<Home />);
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: "ExpoSphere" }),
-    ).toBeDefined();
-    expect(screen.getByText("Admin application")).toBeDefined();
-  });
-
-  it("contains no create-next-app demo content", () => {
-    render(<Home />);
-
-    expect(screen.queryByText(/deploy now/i)).toBeNull();
-    expect(screen.queryByText(/to get started, edit/i)).toBeNull();
-    expect(screen.queryByAltText(/next\.js logo/i)).toBeNull();
+// 4.3: the admin home is the enquiry list (the foundation page from 1.1 is replaced).
+describe("Admin home", () => {
+  it("redirects to the enquiries", async () => {
+    const { default: Home } = await import("./page");
+    expect(() => Home()).toThrow("NEXT_REDIRECT");
+    expect(redirect).toHaveBeenCalledWith("/enquiries");
   });
 });

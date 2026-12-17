@@ -16,14 +16,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ExpoSphere Admin",
+  title: { default: "ExpoSphere Admin", template: "%s · ExpoSphere Admin" },
   description: "ExpoSphere administration application.",
+  // Staff only: never indexed (also sent as X-Robots-Tag, see next.config.ts).
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable} h-full`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-white text-midnight">{children}</body>
     </html>
   );
 }
