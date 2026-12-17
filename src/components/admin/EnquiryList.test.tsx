@@ -115,4 +115,11 @@ describe("Enquiry list (4.4)", () => {
     expect(await screen.findByText("2 new since your last visit")).toBeInTheDocument();
     await waitFor(() => expect(localStorage.getItem("exposphere-admin:lastVisit")).not.toBe("2026-12-15T00:00:00.000Z"));
   });
+
+  // TC-4.5-06: back on the list after a delete
+  it("confirms a delete on the list", async () => {
+    resetNav("/enquiries", "deleted=EXP-2612-ABCDEF");
+    render(<EnquiriesView api={fakeApi({ ...assignees, "GET /admin/enquiries?page=0&size=25": [page([ravi], 1)] })} />);
+    expect(await screen.findByText("Enquiry EXP-2612-ABCDEF was deleted.")).toBeInTheDocument();
+  });
 });

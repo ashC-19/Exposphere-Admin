@@ -33,6 +33,7 @@ export function EnquiriesView({ api = adminApi() }: { api?: AdminApi }) {
   const router = useRouter();
   const params = useSearchParams();
   const filters = fromSearchParams(params);
+  const deleted = /^EXP-\d{4}-[A-Z0-9]{6}$/.test(params.get("deleted") ?? "") ? params.get("deleted") : null;
   const apiPath = toApiPath(filters);
   const { state, reload } = useApiData(() => api.get<EnquirySummary>(apiPath), apiPath);
   const assignees = useApiData(() => api.get<{ id: number; name: string }>("/admin/assignees"), "assignees");
@@ -66,6 +67,12 @@ export function EnquiriesView({ api = adminApi() }: { api?: AdminApi }) {
           </p>
         )}
       </div>
+
+      {deleted && (
+        <p className="rounded-card border border-slate/30 bg-white p-4 text-midnight">
+          Enquiry {deleted} was deleted.
+        </p>
+      )}
 
       <form
         key={params.toString()}
