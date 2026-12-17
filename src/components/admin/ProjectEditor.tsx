@@ -395,7 +395,7 @@ export function ProjectEditor({ id, api = adminApi() }: { id: number | null; api
             onChange={(e) => set("category", e.target.value)}
           />
           {text("shortDescription", "Short description", LIMITS.shortDescription, { required: true, area: true, rows: 3, hint: "Shown on the project card." })}
-          <Checkbox label="Feature this project (homepage and the top of Our Work)" checked={form.featured} onChange={(e) => set("featured", e.target.checked)} />
+          <Checkbox label="Feature this project (homepage Featured Work)" checked={form.featured} onChange={(e) => set("featured", e.target.checked)} />
         </Section>
 
         <Section title="Case study">
