@@ -84,6 +84,9 @@ export function AdminShell({ children, api = adminApi() }: Props) {
 
   const links = [
     { href: "/enquiries", label: "Enquiries" },
+    { href: "/projects", label: "Projects" },
+    { href: "/gallery", label: "Gallery" },
+    { href: "/media", label: "Media" },
     ...(state.user.role === "ADMIN" ? [{ href: "/users", label: "Users" }] : []),
   ];
 
@@ -124,7 +127,7 @@ export function AdminShell({ children, api = adminApi() }: Props) {
         </header>
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row">
           <nav aria-label="Admin" className="border-b border-slate/30 px-6 py-3 md:w-52 md:border-r md:border-b-0 md:py-8">
-            <ul className="flex gap-2 md:flex-col">
+            <ul className="flex flex-wrap gap-x-1 gap-y-1 md:flex-col md:gap-2">
               {links.map((link) => {
                 const current = pathname === link.href || pathname.startsWith(`${link.href}/`);
                 return (

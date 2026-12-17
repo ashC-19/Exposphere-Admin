@@ -26,6 +26,8 @@ describe("AdminShell", () => {
     const navStaff = await screen.findByRole("navigation", { name: "Admin" });
     expect(within(navStaff).getByRole("link", { name: "Enquiries" })).toHaveAttribute("aria-current", "page");
     expect(within(navStaff).queryByRole("link", { name: "Users" })).toBeNull();
+    // 5.3: content screens for both roles
+    expect(within(navStaff).getAllByRole("link").map((l) => l.textContent)).toEqual(["Enquiries", "Projects", "Gallery", "Media"]);
     unmount();
 
     render(<AdminShell api={fakeApi({ "GET /auth/me": [ok([admin])] })}><p>x</p></AdminShell>);

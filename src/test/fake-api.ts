@@ -20,7 +20,7 @@ export function fail(
 }
 
 export function fakeApi(replies: Record<string, FakeReply[]>) {
-  const take = (key: string) => {
+  const take = (key: string): AdminApiResult<unknown> => {
     const queue = replies[key];
     if (!queue || queue.length === 0) throw new Error(`No fake reply for ${key}`);
     const next = queue.length > 1 ? queue.shift()! : queue[0];
@@ -34,6 +34,14 @@ export function fakeApi(replies: Record<string, FakeReply[]>) {
       take("POST /auth/logout");
     }),
     setListeners: vi.fn(),
+    // Uploads answer from "UPLOAD <path> <file name>" (or "UPLOAD <path>"), after reporting 40% and 100%.
+    upload: vi.fn(async (path: string, file: File, onProgress: (p: number) => void) => {
+      onProgress(40);
+      const key = replies[`UPLOAD ${path} ${file.name}`] ? `UPLOAD ${path} ${file.name}` : `UPLOAD ${path}`;
+      const result = take(key);
+      if (result.ok) onProgress(100);
+      return result;
+    }),
   };
   return api as typeof api & AdminApi;
 }

@@ -75,6 +75,51 @@ export class AdminApi {
     return result;
   }
 
+  /**
+   * Uploads one file as multipart `file` (5.3). XMLHttpRequest, because fetch cannot report upload progress;
+   * `onProgress` gets 0–100. Same cookie, CSRF and error handling as the other calls.
+   */
+  async upload<T>(path: string, file: File, onProgress: (percent: number) => void): Promise<AdminApiResult<T>> {
+    if (!this.csrfToken && !(await this.refreshCsrf())) {
+      return { ok: false, error: { kind: "network", message: MESSAGES.network, fieldErrors: {} } };
+    }
+    const url = `${this.options.baseUrl ?? getApiBaseUrl()}/api/v1${path}`;
+    const token = this.csrfToken;
+    return new Promise((resolve) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", url);
+      xhr.withCredentials = true;
+      xhr.timeout = 120_000;
+      xhr.setRequestHeader("Accept", "application/json");
+      if (token) xhr.setRequestHeader(CSRF_HEADER, token);
+      xhr.upload.onprogress = (ev) => {
+        if (ev.lengthComputable && ev.total > 0) onProgress(Math.round((ev.loaded / ev.total) * 100));
+      };
+      const networkError = () => resolve({ ok: false, error: { kind: "network", message: MESSAGES.network, fieldErrors: {} } });
+      xhr.onerror = networkError;
+      xhr.ontimeout = networkError;
+      xhr.onload = () => {
+        let envelope: Envelope<T> | null = null;
+        try {
+          envelope = JSON.parse(xhr.responseText) as Envelope<T>;
+        } catch {
+          envelope = null;
+        }
+        if (xhr.status >= 200 && xhr.status < 300 && envelope && Array.isArray(envelope.respBody)) {
+          onProgress(100);
+          resolve({ ok: true, status: xhr.status, data: envelope.respBody, message: envelope.message, headers: new Headers() });
+          return;
+        }
+        if (xhr.status === 401) this.options.onSessionEnded?.("expired");
+        if (xhr.status === 403 && envelope?.errors?.[0]?.code === "SEC_419") this.csrfToken = null;
+        resolve({ ok: false, error: toError(xhr.status, envelope?.errors ?? []) });
+      };
+      const form = new FormData();
+      form.append("file", file);
+      xhr.send(form);
+    });
+  }
+
   async signIn<U>(email: string, password: string): Promise<AdminApiResult<{ user: U; csrfToken: string }>> {
     const result = await this.send<{ user: U; csrfToken: string }>("POST", "/auth/login", { email, password });
     if (result.ok && result.data[0]?.csrfToken) this.csrfToken = result.data[0].csrfToken;
@@ -153,6 +198,14 @@ export class AdminApi {
     if (response.status === 403 && code === "SEC_428") this.options.onPasswordChangeRequired?.();
     return { ok: false, error };
   }
+}
+
+function toError(status: number, items: ErrorItem[]): AdminApiError {
+  const fieldErrors: Record<string, string> = {};
+  for (const item of items) {
+    if (item.field && item.message && !(item.field in fieldErrors)) fieldErrors[item.field] = item.message;
+  }
+  return { kind: "http", status, code: items[0]?.code, message: items[0]?.message ?? fallback(status), fieldErrors };
 }
 
 function fallback(status: number): string {

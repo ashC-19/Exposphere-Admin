@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, request, test } from "@playwright/test";
 
 export const API = process.env.E2E_API_BASE_URL ?? "http://localhost:8081";
 
@@ -31,4 +31,17 @@ export async function signedIn(page: Page, who: keyof typeof accounts, path = "/
 export async function expectNoAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+}
+
+/** A signed-in API session for set-up and clean-up (the admin origin, with the CSRF header). */
+export async function apiSession(who: "staff" | "admin") {
+  const api = await request.newContext({ baseURL: API, extraHTTPHeaders: { Origin: "http://localhost:3001" } });
+  const csrf = (await (await api.get("/api/v1/auth/csrf")).json()).respBody[0];
+  const login = await api.post("/api/v1/auth/login", {
+    headers: { [csrf.headerName]: csrf.token },
+    data: { email: process.env[`E2E_${who.toUpperCase()}_EMAIL`], password: process.env[`E2E_${who.toUpperCase()}_PASSWORD`] },
+  });
+  expect(login.ok()).toBe(true);
+  const token = (await login.json()).respBody[0].csrfToken as string;
+  return { api, headers: { [csrf.headerName]: token } };
 }

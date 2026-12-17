@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { type Browser, expect, request, test } from "@playwright/test";
-import { API, expectNoAxeViolations, requireAccounts, signedIn } from "./support";
+import { API, apiSession, expectNoAxeViolations, requireAccounts, signedIn } from "./support";
 
 /**
  * Sub-module 4.5 in a real browser. Each run sends one fake enquiry (example.com) through the public API, works on it
@@ -126,17 +126,6 @@ test("TC-4.5-07: Users screen for ADMIN, axe clean", async ({ page }) => {
   await expectNoAxeViolations(page);
 });
 
-async function apiSession(who: "staff" | "admin") {
-  const api = await request.newContext({ baseURL: API, extraHTTPHeaders: { Origin: "http://localhost:3001" } });
-  const csrf = (await (await api.get("/api/v1/auth/csrf")).json()).respBody[0];
-  const login = await api.post("/api/v1/auth/login", {
-    headers: { [csrf.headerName]: csrf.token },
-    data: { email: process.env[`E2E_${who.toUpperCase()}_EMAIL`], password: process.env[`E2E_${who.toUpperCase()}_PASSWORD`] },
-  });
-  expect(login.ok()).toBe(true);
-  const token = (await login.json()).respBody[0].csrfToken as string;
-  return { api, headers: { [csrf.headerName]: token } };
-}
 
 async function changeStatusElsewhere(_browser: Browser, reference: string) {
   const { api, headers } = await apiSession("staff");

@@ -18,6 +18,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   returnFocusTo,
+  wide = false,
 }: {
   open: boolean;
   title: string;
@@ -29,6 +30,8 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
   returnFocusTo?: RefObject<HTMLElement | null>;
+  /** For pickers: a larger dialog that scrolls inside. */
+  wide?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -68,7 +71,7 @@ export function ConfirmDialog({
         event.preventDefault();
         onCancel();
       }}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-feature bg-white p-6 text-midnight shadow-lg backdrop:bg-midnight/60"
+      className={`m-auto ${wide ? "max-h-[90vh] w-[min(56rem,calc(100vw-2rem))] overflow-y-auto" : "w-[min(32rem,calc(100vw-2rem))]"} rounded-feature bg-white p-6 text-midnight shadow-lg backdrop:bg-midnight/60`}
     >
       {open && (
         <div className="flex flex-col gap-4">

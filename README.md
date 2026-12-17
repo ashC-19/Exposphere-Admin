@@ -37,6 +37,7 @@ Copy-Item .env.example .env.local
 | Variable | Example | Required | Purpose |
 |---|---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` | Yes | Backend base URL (no trailing slash, no `/api/v1`). Built into the browser bundle: never put secrets in `NEXT_PUBLIC_` variables. |
+| `NEXT_PUBLIC_WEBSITE_URL` | `http://localhost:3000` | No | Public website address, used by "Preview on the website" in the project editor. |
 
 It is read only in [`src/lib/config.ts`](src/lib/config.ts); a missing or invalid value gives a clear error.
 
@@ -52,6 +53,18 @@ It is read only in [`src/lib/config.ts`](src/lib/config.ts); a missing or invali
   production builds (`src/lib/security-headers.ts`, `next.config.ts`).
 - UI primitives in `src/components/ui` are copies of the web app's: edit them there first, then copy them here.
   `identical.test.ts` fails while the copies differ (it runs when `exposphere-web` sits next to this folder).
+
+## Content screens (5.3)
+- **Projects:** list in website order (filters; ADMIN reorders with Move up / down / to position), editor with the
+  case-study sections, cover and image pickers from the media library, related services and projects, the client
+  permission record, a "Before publishing" checklist and the workflow steps the backend allows (STAFF submits for
+  review; ADMIN approves, publishes, unpublishes, archives, deletes offline projects). Preview opens a signed
+  30-minute link on the website.
+- **Gallery:** add images from the library, category, linked project, featured, permission record, workflow steps,
+  order and removal (ADMIN). A live image is unpublished before it changes.
+- **Media:** upload (several files, progress per file), alt text, caption, credit, stock flag, delete.
+- The E2E spec `e2e/content.spec.ts` uploads one test image and takes one test project through the workflow on the
+  development backend, then deletes both (also after a failed run).
 
 ## Scripts
 
