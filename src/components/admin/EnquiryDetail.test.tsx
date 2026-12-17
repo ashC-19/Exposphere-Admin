@@ -1,7 +1,7 @@
 import { nav, resetNav } from "@/test/navigation-mock";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fail, fakeApi, ok } from "@/test/fake-api";
 import { SessionContext, type CurrentUser } from "./session";
 import { EnquiryDetail } from "./EnquiryDetail";
@@ -67,6 +67,23 @@ describe("Enquiry detail (4.5)", () => {
     expect(screen.queryByText("Proposal deadline")).toBeNull();
     expect(screen.getByText("Acknowledgement to visitor").nextElementSibling).toHaveTextContent("Sent 16 Dec 2026, 14:31");
     expect(screen.getByText("Team notification").nextElementSibling).toHaveTextContent("Not sent");
+  });
+
+  // TC-5.6-05: the case study the enquiry came from, linked on the website
+  it("shows Came from with the project title, or the slug when the project is gone", async () => {
+    vi.stubEnv("NEXT_PUBLIC_WEBSITE_URL", "http://web.test");
+    show({ [`GET /admin/enquiries/${REF}`]: [ok([{ ...base, contextProject: { slug: "sample-summit", title: "Sample Summit" } }])] });
+    const link = await screen.findByRole("link", { name: /Sample Summit/ });
+    expect(link).toHaveAttribute("href", "http://web.test/our-work/sample-summit");
+    expect(screen.getByText("Came from")).toBeInTheDocument();
+    cleanup();
+    show({ [`GET /admin/enquiries/${REF}`]: [ok([{ ...base, contextProject: { slug: "old-project" } }])] });
+    expect(await screen.findByText("old-project (no longer on the website)")).toBeInTheDocument();
+    cleanup();
+    show({});
+    await screen.findByRole("heading", { name: REF, level: 1 });
+    expect(screen.queryByText("Came from")).toBeNull();
+    vi.unstubAllEnvs();
   });
 
   // TC-4.5-02

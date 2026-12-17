@@ -6,6 +6,7 @@ import { type FormEvent, type ReactNode, useRef, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import { Button, Select, TextArea, TextField } from "@/components/ui";
 import { type AdminApi, type AdminApiResult, adminApi } from "@/lib/admin-api";
+import { websiteUrl } from "@/lib/content";
 import { enquiryTypeLabel, formatIst, serviceName, statusLabel } from "@/lib/labels";
 import { useApiData } from "@/lib/use-api-data";
 import { useAnnounce } from "./Announcer";
@@ -35,6 +36,8 @@ export type EnquiryDetailData = {
   proposalDeadline?: string;
   projectReference?: string;
   partnershipType?: string;
+  /** The case study the enquiry started from (5.6); no title once the project is deleted. */
+  contextProject?: { slug: string; title?: string };
   message: string;
   consentAt?: string;
   privacyPolicyVersion?: string;
@@ -145,6 +148,23 @@ export function EnquiryDetail({ reference, api = adminApi() }: { reference: stri
             <Field label="Type">{enquiryTypeLabel(e.enquiryType)}</Field>
             {e.serviceSlug && <Field label="Service">{serviceName(e.serviceSlug)}</Field>}
             {e.projectReference && <Field label="Project reference">{e.projectReference}</Field>}
+            {e.contextProject && (
+              <Field label="Came from">
+                {e.contextProject.title ? (
+                  <a
+                    href={`${websiteUrl()}/our-work/${e.contextProject.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-midnight underline underline-offset-4"
+                  >
+                    {e.contextProject.title}
+                    <span className="sr-only"> (case study, opens in a new tab)</span>
+                  </a>
+                ) : (
+                  `${e.contextProject.slug} (no longer on the website)`
+                )}
+              </Field>
+            )}
             {e.partnershipType && <Field label="Partnership type">{e.partnershipType}</Field>}
             <Field label="Message" wide>
               <p className="whitespace-pre-wrap break-words">{e.message}</p>
