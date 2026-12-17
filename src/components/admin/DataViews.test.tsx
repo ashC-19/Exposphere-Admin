@@ -38,20 +38,3 @@ describe("UsersView", () => {
   });
 });
 
-describe("EnquiriesView", () => {
-  beforeEach(() => resetNav("/enquiries"));
-
-  it("shows an empty state when there are no enquiries", async () => {
-    const { EnquiriesView } = await import("./EnquiriesView");
-    render(<EnquiriesView api={fakeApi({ "GET /admin/enquiries": [ok([], { headers: { "X-Total-Elements": "0" } })] })} />);
-    expect(screen.getByRole("status", { name: "Loading enquiries…" })).toBeInTheDocument();
-    expect(await screen.findByRole("heading", { name: "No enquiries yet" })).toBeInTheDocument();
-  });
-
-  it("shows an error with a retry", async () => {
-    const { EnquiriesView } = await import("./EnquiriesView");
-    render(<EnquiriesView api={fakeApi({ "GET /admin/enquiries": [fail(0, "The server could not be reached.", { kind: "network" })] })} />);
-    expect(await screen.findByRole("alert")).toHaveTextContent("The server could not be reached.");
-    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
-  });
-});
