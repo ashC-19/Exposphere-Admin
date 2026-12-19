@@ -34,4 +34,13 @@ describe("proxy", () => {
     expect(matcher.test("/robots.txt")).toBe(false);
     expect(matcher.test("/enquiries")).toBe(true);
   });
+
+  // Demo deployment (TC-D-04): forwarded backend calls are checked by the backend, never redirected to sign-in.
+  it("does not run for API and media calls forwarded to the backend", () => {
+    const matcher = new RegExp(`^${config.matcher[0]}$`);
+    expect(matcher.test("/api/v1/auth/csrf")).toBe(false);
+    expect(matcher.test("/media/abc.webp")).toBe(false);
+    expect(matcher.test("/apiary")).toBe(true);
+    expect(matcher.test("/media-library")).toBe(true);
+  });
 });

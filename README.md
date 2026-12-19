@@ -38,6 +38,7 @@ Copy-Item .env.example .env.local
 |---|---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080` | Yes | Backend base URL (no trailing slash, no `/api/v1`). Built into the browser bundle: never put secrets in `NEXT_PUBLIC_` variables. |
 | `NEXT_PUBLIC_WEBSITE_URL` | `http://localhost:3000` | No | Public website address, used by "Preview on the website" in the project editor. |
+| `API_PROXY_TARGET` | (unset) | No | Hosted demo only: backend address. The admin forwards `/api/v1` and `/media` to it; set `NEXT_PUBLIC_API_BASE_URL` to the admin's own address. Server-side, read at build time. |
 
 It is read only in [`src/lib/config.ts`](src/lib/config.ts); a missing or invalid value gives a clear error.
 

@@ -21,5 +21,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt).*)"],
+  // API and media calls forwarded to the backend (API_PROXY_TARGET, hosted demo) are checked there, not here.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|api/v1/|media/).*)"],
 };
